@@ -37,12 +37,120 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
   }
 
-  // ---------------- Preloader ----------------
+  // ---------------- Multilingual Preloader (r1shabh.me-inspired) ----------------
   const preloader = document.getElementById('preloader');
-  window.addEventListener('load', () => {
-    setTimeout(() => preloader.classList.add('hidden'), 320);
-  });
-  setTimeout(() => preloader.classList.add('hidden'), 1200);
+  const preloaderSlot = document.getElementById('preloader-word-slot');
+  const preloaderPath = document.getElementById('preloader-curve-path');
+
+  const greetings = [
+    { text: 'Hello', lang: 'en', dir: 'ltr' },
+    { text: 'Bonjour', lang: 'fr', dir: 'ltr' },
+    { text: 'नमस्ते', lang: 'hi', dir: 'ltr' },
+    { text: 'Olá', lang: 'pt', dir: 'ltr' },
+    { text: 'Hola', lang: 'es', dir: 'ltr' },
+    { text: 'Ciao', lang: 'it', dir: 'ltr' },
+    { text: 'こんにちは', lang: 'ja', dir: 'ltr' },
+    { text: 'Guten Tag', lang: 'de', dir: 'ltr' },
+    { text: 'مرحبا', lang: 'ar', dir: 'rtl' },
+    { text: 'Привет', lang: 'ru', dir: 'ltr' },
+    { text: 'สวัสดี', lang: 'th', dir: 'ltr' },
+    { text: 'Xin chào', lang: 'vi', dir: 'ltr' }
+  ];
+
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let preloaderTimers = [];
+  let preloaderFinished = false;
+
+  function showGreeting(item) {
+    if (!preloaderSlot) return;
+    const prevWords = preloaderSlot.querySelectorAll('.preloader-word.is-active');
+    prevWords.forEach((node) => {
+      node.classList.remove('is-active');
+      node.classList.add('is-exit');
+      setTimeout(() => node.remove(), 340);
+    });
+
+    const next = document.createElement('span');
+    next.className = 'preloader-word is-enter';
+    next.lang = item.lang;
+    next.dir = item.dir;
+    next.textContent = item.text;
+    preloaderSlot.appendChild(next);
+
+    // Force layout so the browser transitions cleanly from is-enter -> is-active
+    void next.offsetWidth;
+    next.classList.remove('is-enter');
+    next.classList.add('is-active');
+  }
+
+  function finishPreloader() {
+    if (preloaderFinished || !preloader) return;
+    preloaderFinished = true;
+    preloaderTimers.forEach((id) => clearTimeout(id));
+    preloaderTimers = [];
+    document.body.classList.remove('preloader-active');
+
+    if (prefersReducedMotion) {
+      preloader.classList.add('hidden');
+      return;
+    }
+
+    preloader.classList.add('is-leaving');
+    const duration = 680;
+    const start = performance.now();
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function step(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = easeInOutCubic(p);
+      // Slide upward off-screen while bowing the bottom edge into a smooth arch
+      const translatePct = -128 * eased;
+      const arch = Math.sin(p * Math.PI) * 260;
+      preloader.style.transform = `translate3d(0, ${translatePct}%, 0)`;
+      if (preloaderPath) {
+        preloaderPath.setAttribute('d', `M0 0 H1440 V1000 Q720 ${(1000 + arch).toFixed(1)} 0 1000 Z`);
+      }
+      if (p < 1) {
+        requestAnimationFrame(step);
+      } else {
+        preloader.classList.add('hidden');
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (preloader && preloaderSlot) {
+    if (prefersReducedMotion) {
+      preloaderTimers.push(setTimeout(finishPreloader, 450));
+    } else {
+      document.body.classList.add('preloader-active');
+      let elapsed = 620; // Hold "Hello" slightly longer on initial mount
+      for (let i = 1; i < greetings.length; i++) {
+        const item = greetings[i];
+        preloaderTimers.push(setTimeout(() => showGreeting(item), elapsed));
+        elapsed += 320;
+      }
+      // Pause briefly on the final greeting ("Xin chào") before lifting the curtain
+      preloaderTimers.push(setTimeout(finishPreloader, elapsed + 380));
+    }
+
+    // Allow impatient visitors to click or press Escape/Space/Enter to skip
+    preloader.addEventListener('click', finishPreloader);
+    const onPreloaderKey = (e) => {
+      if (preloaderFinished) {
+        window.removeEventListener('keydown', onPreloaderKey);
+        return;
+      }
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        window.removeEventListener('keydown', onPreloaderKey);
+        finishPreloader();
+      }
+    };
+    window.addEventListener('keydown', onPreloaderKey);
+  }
 
   // ---------------- Theme Toggle ----------------
   const themeBtn = document.getElementById('theme-toggle-btn');
