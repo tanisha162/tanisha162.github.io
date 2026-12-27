@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanisha Gupta — AI &amp; LLM Engineer</title>
+  <meta name="description" content="Portfolio of Tanisha Gupta, Computer Science undergraduate (2027) at Jaypee University building Agentic AI workflows, RAG pipelines, semantic search, and FastAPI backends.">
+  <meta property="og:title" content="Tanisha Gupta — AI &amp; LLM Engineer">
+  <meta property="og:description" content="Building LLM-powered applications, Retrieval-Augmented Generation (RAG) systems, and FastAPI backends.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='18' fill='%23fafafa'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/avatar-desk.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Caveat:wght@600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Subtle Preloader -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading">
+    <span class="preloader-word"><span class="preloader-dot"></span>Hello</span>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Ambient Mini Pixel Cat (non-blocking Oneko-style companion) -->
+  <div class="pixel-cat" id="pixel-cat" aria-hidden="true">
+    <svg viewBox="0 0 36 28" width="40" height="31" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="1" fill="#ffffff"/><rect x="23" y="1" width="2" height="1" fill="#ffffff"/><rect x="6" y="2" width="4" height="1" fill="#ffffff"/><rect x="22" y="2" width="4" height="1" fill="#ffffff"/><rect x="6" y="3" width="5" height="1" fill="#ffffff"/><rect x="21" y="3" width="5" height="1" fill="#ffffff"/><rect x="6" y="4" width="6" height="1" fill="#ffffff"/><rect x="20" y="4" width="6" height="1" fill="#ffffff"/><rect x="5" y="5" width="22" height="1" fill="#ffffff"/><rect x="5" y="6" width="22" height="1" fill="#ffffff"/><rect x="5" y="7" width="4" height="1" fill="#ffffff"/><rect x="11" y="7" width="10" height="1" fill="#ffffff"/><rect x="23" y="7" width="4" height="1" fill="#ffffff"/><rect x="5" y="8" width="4" height="1" fill="#ffffff"/><rect x="11" y="8" width="10" height="1" fill="#ffffff"/><rect x="23" y="8" width="4" height="1" fill="#ffffff"/><rect x="5" y="9" width="4" height="1" fill="#ffffff"/><rect x="11" y="9" width="10" height="1" fill="#ffffff"/><rect x="23" y="9" width="4" height="1" fill="#ffffff"/><rect x="5" y="10" width="22" height="1" fill="#ffffff"/><rect x="5" y="11" width="2" height="1" fill="#ffffff"/><rect x="11" y="11" width="4" height="1" fill="#ffffff"/><rect x="17" y="11" width="4" height="1" fill="#ffffff"/><rect x="25" y="11" width="2" height="1" fill="#ffffff"/><rect x="6" y="12" width="20" height="1" fill="#ffffff"/><rect x="8" y="13" width="16" height="1" fill="#ffffff"/><rect x="12" y="14" width="8" height="1" fill="#ffffff"/><rect x="12" y="15" width="8" height="1" fill="#ffffff"/><rect x="11" y="16" width="10" height="1" fill="#ffffff"/><rect x="10" y="17" width="12" height="1" fill="#ffffff"/><rect x="9" y="18" width="14" height="1" fill="#ffffff"/><rect x="9" y="19" width="14" height="1" fill="#ffffff"/><rect x="8" y="20" width="4" height="1" fill="#ffffff"/><rect x="13" y="20" width="6" height="1" fill="#ffffff"/><rect x="20" y="20" width="4" height="1" fill="#ffffff"/><rect x="4" y="21" width="8" height="1" fill="#ffffff"/><rect x="13" y="21" width="6" height="1" fill="#ffffff"/><rect x="20" y="21" width="8" height="1" fill="#ffffff"/><rect x="3" y="22" width="9" height="1" fill="#ffffff"/><rect x="13" y="22" width="6" height="1" fill="#ffffff"/><rect x="20" y="22" width="9" height="1" fill="#ffffff"/><rect x="3" y="23" width="9" height="1" fill="#ffffff"/><rect x="13" y="23" width="6" height="1" fill="#ffffff"/><rect x="20" y="23" width="9" height="1" fill="#ffffff"/><rect x="3" y="24" width="2" height="1" fill="#ffffff"/><rect x="9" y="24" width="3" height="1" fill="#ffffff"/><rect x="13" y="24" width="6" height="1" fill="#ffffff"/><rect x="20" y="24" width="3" height="1" fill="#ffffff"/><rect x="27" y="24" width="2" height="1" fill="#ffffff"/><rect x="2" y="25" width="10" height="1" fill="#ffffff"/><rect x="13" y="25" width="6" height="1" fill="#ffffff"/><rect x="20" y="25" width="10" height="1" fill="#ffffff"/><rect x="1" y="26" width="11" height="1" fill="#ffffff"/><rect x="13" y="26" width="6" height="1" fill="#ffffff"/><rect x="20" y="26" width="10" height="1" fill="#ffffff"/><rect x="31" y="26" width="4" height="1" fill="#ffffff"/><rect x="7" y="0" width="2" height="1" fill="#111111"/><rect x="23" y="0" width="2" height="1" fill="#111111"/><rect x="6" y="1" width="1" height="1" fill="#111111"/><rect x="9" y="1" width="1" height="1" fill="#111111"/><rect x="22" y="1" width="1" height="1" fill="#111111"/><rect x="25" y="1" width="1" height="1" fill="#111111"/><rect x="5" y="2" width="1" height="1" fill="#111111"/><rect x="10" y="2" width="1" height="1" fill="#111111"/><rect x="21" y="2" width="1" height="1" fill="#111111"/><rect x="26" y="2" width="1" height="1" fill="#111111"/><rect x="5" y="3" width="1" height="1" fill="#111111"/><rect x="11" y="3" width="1" height="1" fill="#111111"/><rect x="20" y="3" width="1" height="1" fill="#111111"/><rect x="26" y="3" width="1" height="1" fill="#111111"/><rect x="5" y="4" width="1" height="1" fill="#111111"/><rect x="12" y="4" width="8" height="1" fill="#111111"/><rect x="26" y="4" width="1" height="1" fill="#111111"/><rect x="4" y="5" width="1" height="1" fill="#111111"/><rect x="27" y="5" width="1" height="1" fill="#111111"/><rect x="4" y="6" width="1" height="1" fill="#111111"/><rect x="27" y="6" width="1" height="1" fill="#111111"/><rect x="4" y="7" width="1" height="1" fill="#111111"/><rect x="9" y="7" width="2" height="1" fill="#111111"/><rect x="21" y="7" width="2" height="1" fill="#111111"/><rect x="27" y="7" width="1" height="1" fill="#111111"/><rect x="4" y="8" width="1" height="1" fill="#111111"/><rect x="9" y="8" width="2" height="1" fill="#111111"/><rect x="21" y="8" width="2" height="1" fill="#111111"/><rect x="27" y="8" width="1" height="1" fill="#111111"/><rect x="4" y="9" width="1" height="1" fill="#111111"/><rect x="9" y="9" width="2" height="1" fill="#111111"/><rect x="21" y="9" width="2" height="1" fill="#111111"/><rect x="27" y="9" width="1" height="1" fill="#111111"/><rect x="4" y="10" width="1" height="1" fill="#111111"/><rect x="27" y="10" width="1" height="1" fill="#111111"/><rect x="4" y="11" width="1" height="1" fill="#111111"/><rect x="7" y="11" width="4" height="1" fill="#111111"/><rect x="15" y="11" width="2" height="1" fill="#111111"/><rect x="21" y="11" width="4" height="1" fill="#111111"/><rect x="27" y="11" width="1" height="1" fill="#111111"/><rect x="5" y="12" width="1" height="1" fill="#111111"/><rect x="26" y="12" width="1" height="1" fill="#111111"/><rect x="6" y="13" width="2" height="1" fill="#111111"/><rect x="24" y="13" width="2" height="1" fill="#111111"/><rect x="8" y="14" width="4" height="1" fill="#111111"/><rect x="20" y="14" width="4" height="1" fill="#111111"/><rect x="11" y="15" width="1" height="1" fill="#111111"/><rect x="20" y="15" width="1" height="1" fill="#111111"/><rect x="10" y="16" width="1" height="1" fill="#111111"/><rect x="21" y="16" width="1" height="1" fill="#111111"/><rect x="9" y="17" width="1" height="1" fill="#111111"/><rect x="22" y="17" width="1" height="1" fill="#111111"/><rect x="8" y="18" width="1" height="1" fill="#111111"/><rect x="23" y="18" width="1" height="1" fill="#111111"/><rect x="8" y="19" width="1" height="1" fill="#111111"/><rect x="23" y="19" width="1" height="1" fill="#111111"/><rect x="4" y="20" width="4" height="1" fill="#111111"/><rect x="12" y="20" width="1" height="1" fill="#111111"/><rect x="19" y="20" width="1" height="1" fill="#111111"/><rect x="24" y="20" width="4" height="1" fill="#111111"/><rect x="3" y="21" width="1" height="1" fill="#111111"/><rect x="12" y="21" width="1" height="1" fill="#111111"/><rect x="19" y="21" width="1" height="1" fill="#111111"/><rect x="28" y="21" width="1" height="1" fill="#111111"/><rect x="2" y="22" width="1" height="1" fill="#111111"/><rect x="12" y="22" width="1" height="1" fill="#111111"/><rect x="19" y="22" width="1" height="1" fill="#111111"/><rect x="29" y="22" width="1" height="1" fill="#111111"/><rect x="2" y="23" width="1" height="1" fill="#111111"/><rect x="12" y="23" width="1" height="1" fill="#111111"/><rect x="19" y="23" width="1" height="1" fill="#111111"/><rect x="29" y="23" width="1" height="1" fill="#111111"/><rect x="2" y="24" width="1" height="1" fill="#111111"/><rect x="5" y="24" width="4" height="1" fill="#111111"/><rect x="12" y="24" width="1" height="1" fill="#111111"/><rect x="19" y="24" width="1" height="1" fill="#111111"/><rect x="23" y="24" width="4" height="1" fill="#111111"/><rect x="29" y="24" width="1" height="1" fill="#111111"/><rect x="1" y="25" width="1" height="1" fill="#111111"/><rect x="12" y="25" width="1" height="1" fill="#111111"/><rect x="19" y="25" width="1" height="1" fill="#111111"/><rect x="30" y="25" width="6" height="1" fill="#111111"/><rect x="0" y="26" width="1" height="1" fill="#111111"/><rect x="12" y="26" width="1" height="1" fill="#111111"/><rect x="19" y="26" width="1" height="1" fill="#111111"/><rect x="30" y="26" width="1" height="1" fill="#111111"/><rect x="35" y="26" width="1" height="1" fill="#111111"/><rect x="1" y="27" width="11" height="1" fill="#111111"/><rect x="13" y="27" width="6" height="1" fill="#111111"/><rect x="20" y="27" width="16" height="1" fill="#111111"/></svg>
+  </div>
+
+  <main class="page-wrap" id="home">
+    <!-- ==================== HERO & COVER ==================== -->
+    <section class="hero" aria-label="Introduction">
+      <!-- Handwritten Left Annotation -->
+      <a href="#contact" class="hire-note" id="hire-me-note" data-open-modal="booking" aria-label="Hire me — open contact dialog">
+        <span>HIRE ME</span>
+        <svg viewBox="0 0 64 50" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M56 44C34 40 20 28 16 10"/>
+          <path d="M10 17L16 8L24 15"/>
+        </svg>
+      </a>
+
+      <!-- Black Peeking Cat Cover Banner -->
+      <div class="cover-card" id="cover-card" role="button" tabindex="0" aria-label="Toggle night sky moon on cover banner">
+        <img src="assets/cover-cat.jpg" alt="Fluffy white cat peeking above a black banner" class="cover-img">
+        <div class="cover-stars" id="cover-stars" aria-hidden="true"></div>
+        <div class="cover-moon" aria-hidden="true"></div>
+        <span class="cover-hint" id="cover-hint">click for moon</span>
+      </div>
+
+      <!-- Overlapping Circular Avatar & Status Row -->
+      <div class="avatar-row">
+        <div class="avatar-cluster">
+          <button type="button" class="avatar-frame" id="avatar-toggle-img" aria-label="Switch between illustrated avatar and desk setup photo" title="Switch avatar">
+            <img src="assets/avatar-illustrated.jpg" alt="Illustrated portrait of Tanisha Gupta" id="avatar-img">
+          </button>
+          <div class="avatar-controls">
+            <button type="button" class="circle-icon-btn" id="switch-avatar-btn" title="Switch avatar" aria-label="Switch avatar photo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                <path d="M16 16h5v5"/>
+              </svg>
+            </button>
+            <button type="button" class="circle-icon-btn" id="sound-toggle-btn" title="Toggle subtle UI sound" aria-label="Enable sound" aria-pressed="false">
+              <svg id="sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="availability-pill" data-open-modal="booking" id="availability-btn">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Open to AI/ML Intern roles</span>
+        </button>
+      </div>
+
+      <!-- Name + Verified Badge + Figma Bounding Box Role -->
+      <div class="hero-identity">
+        <div class="name-line">
+          <h1 class="hero-name">Tanisha Gupta</h1>
+          <svg class="verified-badge" viewBox="0 0 24 24" aria-label="Verified profile">
+            <path fill="#2563eb" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/>
+            <path fill="#ffffff" d="M10.54 16.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/>
+          </svg>
+        </div>
+
+        <p class="role-line">
+          <span>I'm an</span>
+          <span class="figma-box">
+            <span class="handle tl"></span>
+            <span class="handle tr"></span>
+            <span class="handle bl"></span>
+            <span class="handle br"></span>
+            AI &amp; LLM Engineer
+          </span>
+          <span class="role-amp">&amp;</span>
+          <span class="rotating-role" id="rotating-role">B.Tech CSE Student</span>
+        </p>
+      </div>
+
+      <!-- About Me -->
+      <div class="about-block">
+        <p class="about-label">about me.</p>
+        <p>
+          Hey! I'm <a href="#experience" class="dashed-link">Tanisha</a> — a Computer Science undergraduate (2027) at
+          <strong>Jaypee University</strong> (CGPA 7.7/10), based in Uttar Pradesh, India and open to relocate. I build
+          LLM-powered applications with <a href="#projects" class="dashed-link">RAG pipelines</a>, semantic embeddings,
+          and vector databases, backed by Python and FastAPI.
+        </p>
+        <p>
+          Across three internships at <strong>MSG Technologies</strong>, <strong>Tridevum Technologies</strong>, and
+          <strong>Traviez Innovations</strong>, I've shipped agentic AI workflows, semantic search over Supabase vector
+          storage, and REST APIs connecting AI services to production apps.
+        </p>
+        <p>
+          View my <button type="button" class="dashed-link" style="background:none;border-top:none;border-left:none;border-right:none;padding:0;" data-open-modal="resume">full resume here.</button>
+        </p>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="cta-row">
+        <button type="button" class="btn btn-blue" data-open-modal="booking" id="cta-get-in-touch">
+          Get in touch
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-dark" data-open-modal="booking" id="cta-book-call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Book a call
+        </button>
+        <a href="https://github.com/tanisha162" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="cta-github">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+          GitHub
+        </a>
+        <button type="button" class="btn btn-outline" data-open-modal="resume" id="cta-resume">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+          </svg>
+          Resume
+        </button>
+      </div>
+
+      <!-- Social Icon Row -->
+      <div class="social-strip" aria-label="Social profiles">
+        <a href="https://github.com/tanisha162" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub profile" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/tanisha-gupta162/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn profile" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a href="https://leetcode.com/u/tanisha162/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LeetCode profile" title="LeetCode">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg>
+        </a>
+        <a href="mailto:gtanisha162@gmail.com" class="social-link" aria-label="Email Tanisha" title="gtanisha162@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+        <button type="button" class="social-link" id="copy-phone-btn" aria-label="Copy phone number" title="+91 8791942584" style="background:none;border:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TECH STACK MARQUEE ==================== -->
+    <section class="section reveal" id="tech-stack" aria-label="Tech stack">
+      <div class="section-header" style="margin-bottom: 1rem;">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+          Tech Stack
+        </h2>
+      </div>
+      <div class="marquee-viewport">
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section class="section reveal" id="projects" aria-label="Projects">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Projects
+        </h2>
+        <div class="view-toggle" role="group" aria-label="Switch project layout">
+          <button type="button" class="view-btn" id="view-list-btn" aria-label="List view" aria-pressed="false" title="List view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+          <button type="button" class="view-btn active" id="view-grid-btn" aria-label="Grid view" aria-pressed="true" title="Grid view">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid"></div>
+
+      <div class="center-cta-wrap">
+        <a href="https://github.com/tanisha162?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          Explore more on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & EDUCATION ==================== -->
+    <section class="section reveal" id="experience" aria-label="Experience and education">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Experience
+        </h2>
+      </div>
+      <div class="timeline" id="experience-timeline"></div>
+    </section>
+
+    <!-- ==================== GITHUB ACTIVITY (r1shabh.me layout) ==================== -->
+    <section class="section reveal" id="github" aria-label="GitHub Activity">
+      <div class="section-header" style="margin-bottom: 1.15rem;">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" style="width:22px;height:22px;"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Github Activity
+        </h2>
+        <a href="https://github.com/tanisha162" target="_blank" rel="noopener noreferrer" class="section-meta-link">
+          View Profile
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+      <p class="section-subtitle"><strong>tanisha162</strong>'s proof of progress</p>
+
+      <div class="panel-card">
+        <div class="stats-strip">
+          <div class="stat-cell">
+            <div class="stat-label">Longest streak</div>
+            <div class="stat-value"><span id="gh-longest-streak">—</span><span class="stat-unit">days</span></div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">Active days</div>
+            <div class="stat-value" id="gh-active-days">—</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">Busiest day</div>
+            <div class="stat-value" id="gh-busiest-day">—</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label">Total contributions · last 12 months</div>
+            <div class="stat-value" id="gh-total-contribs">—</div>
+          </div>
+        </div>
+
+        <div class="gh-calendar-wrap">
+          <div class="gh-calendar-inner">
+            <div class="gh-months" id="gh-months"></div>
+            <div class="gh-grid" id="gh-grid" role="img" aria-label="12-month GitHub contribution dot matrix for tanisha162"></div>
+            <div class="gh-legend">
+              <span>Less</span>
+              <span class="gh-legend-dots" aria-hidden="true">
+                <span></span><span class="l1"></span><span class="l2"></span><span class="l3"></span><span class="l4"></span>
+              </span>
+              <span>More</span>
+            </div>
+            <div class="gh-hint-row" id="gh-status-note">Loads live contribution data from GitHub when opened online.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Status Strip -->
+      <div class="live-bar" id="github-live-bar">
+        <span class="live-label"><span class="status-dot" aria-hidden="true"></span>Live</span>
+        <span id="live-gh-text">Updated <strong>tanisha162/scogo-realtime-agent</strong></span>
+        <span class="live-sep" aria-hidden="true">·</span>
+        <span id="live-gh-meta">2 followers · 30 repos</span>
+        <span class="live-sep" aria-hidden="true">·</span>
+        <span id="live-lc-mini">LeetCode 481 solved · 21 day streak</span>
+      </div>
+    </section>
+
+    <!-- ==================== INSIGHTS (LeetCode Progress Chart) ==================== -->
+    <section class="section reveal" id="insights" aria-label="Insights">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Insights
+        </h2>
+        <a href="https://leetcode.com/u/tanisha162/" target="_blank" rel="noopener noreferrer" class="section-meta-link" id="insights-meta-link">
+          <span id="insights-meta-label">LeetCode progress · rank #242,368</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+
+      <div class="panel-card">
+        <div class="insights-summary">
+          <div class="stat-cell">
+            <div class="stat-label" id="lc-solved-label">LeetCode Solved</div>
+            <div class="stat-value" id="lc-solved-val">481</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-label" id="lc-streak-label">LeetCode Streak</div>
+            <div class="stat-value" id="lc-streak-val">21 days</div>
+          </div>
+        </div>
+
+        <div class="insights-chart-body">
+          <div class="insights-legend">
+            <div class="insights-legend-left">
+              <span class="legend-item"><span class="legend-dash blue"></span>Cumulative solved</span>
+              <span class="legend-item"><span class="legend-dash mono"></span><span id="lc-diff-label">Per difficulty (Easy 186 · Medium 245 · Hard 50)</span></span>
+            </div>
+            <a href="https://leetcode.com/u/tanisha162/" target="_blank" rel="noopener noreferrer" class="insights-edit-btn">View profile ↗</a>
+          </div>
+
+          <svg class="insights-svg" id="insights-svg" viewBox="0 0 680 185" role="img" aria-label="LeetCode cumulative and per-difficulty progress chart for tanisha162"></svg>
+
+          <p class="insights-note" id="lc-status-note">Snapshot (Dec 27, 2026) · Refreshes live from leetcode.com/u/tanisha162 · 79.3% AC rate · 25-day max streak · 500+ total DSA w/ GFG</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HIGHLIGHTS ==================== -->
+    <section class="section reveal" id="highlights" aria-label="Highlights">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          Highlights
+        </h2>
+      </div>
+      <div class="highlights-grid">
+        <div class="highlight-cell">
+          <div class="highlight-num" id="hl-lc-num">481</div>
+          <div class="highlight-title">LeetCode problems solved</div>
+          <div class="highlight-sub" id="hl-lc-sub">186 Easy · 245 Medium · 50 Hard (500+ w/ GFG)</div>
+        </div>
+        <div class="highlight-cell">
+          <div class="highlight-num" id="hl-gh-num">739</div>
+          <div class="highlight-title">GitHub contributions</div>
+          <div class="highlight-sub" id="hl-gh-sub">Last 12 months · 30 repos</div>
+        </div>
+        <div class="highlight-cell">
+          <div class="highlight-num">95%</div>
+          <div class="highlight-title">Face-rec accuracy</div>
+          <div class="highlight-sub">SnapClass · 50 students, 100–200 attempts</div>
+        </div>
+        <div class="highlight-cell">
+          <div class="highlight-num">3rd</div>
+          <div class="highlight-title">Naukri 360 Rank</div>
+          <div class="highlight-sub">Silver League · 5th in Python Bootcamp</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CERTIFICATIONS & ACHIEVEMENTS ==================== -->
+    <section class="section reveal" id="certifications" aria-label="Certifications">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          Certifications
+        </h2>
+      </div>
+      <div class="editorial-list" id="certifications-list"></div>
+    </section>
+
+    <!-- ==================== GUESTBOOK ==================== -->
+    <section class="section reveal" id="guestbook" aria-label="Guestbook">
+      <div class="section-header" style="margin-bottom: 1.15rem;">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          Guestbook
+        </h2>
+      </div>
+      <p class="section-subtitle">Stopped by? Leave a note — saved locally in your browser wall.</p>
+      <form class="guestbook-form" id="guestbook-form">
+        <input type="text" class="text-input" id="gb-name" placeholder="Your name" maxlength="40" required aria-label="Your name">
+        <input type="text" class="text-input" id="gb-msg" placeholder="A short message..." maxlength="160" required aria-label="Your message">
+        <button type="submit" class="btn btn-dark">Sign the guestbook</button>
+      </form>
+      <div class="guestbook-notes" id="guestbook-notes"></div>
+    </section>
+
+    <!-- ==================== AI & CS QUIZ ==================== -->
+    <section class="section reveal" id="quiz" aria-label="AI and CS Quiz">
+      <div class="section-header" style="margin-bottom: 1.15rem;">
+        <h2 class="section-title">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          AI &amp; core quiz
+        </h2>
+      </div>
+      <p class="section-subtitle">5 quick questions across RAG, LLM Agents, FastAPI, Databases, and DSA.</p>
+      <div class="quiz-card" id="quiz-card"></div>
+    </section>
+
+    <!-- ==================== TOOLS GRID ==================== -->
+    <section class="section reveal" id="tools" aria-label="Tools">
+      <div class="section-header">
+        <h2 class="section-title">Tools</h2>
+        <span class="section-meta-link">What I make things in</span>
+      </div>
+      <div class="tools-grid" id="tools-grid"></div>
+    </section>
+
+    <!-- ==================== QUOTE ==================== -->
+    <section class="section reveal" aria-label="Quote">
+      <div class="quote-card">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <blockquote class="quote-text">
+          First, solve the problem. Then, write the code.
+        </blockquote>
+        <p class="quote-author">— John Johnson</p>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER & PIXEL GLOBE ==================== -->
+    <footer class="site-footer" id="contact">
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#certifications">Certifications</a>
+        <button type="button" data-open-modal="resume">Resume</button>
+        <a href="#github">GitHub</a>
+        <a href="#insights">Insights</a>
+        <a href="#quiz">Quiz</a>
+        <button type="button" data-open-modal="booking">Contact</button>
+      </nav>
+
+      <div class="footer-socials" aria-label="Footer social links">
+        <a href="https://github.com/tanisha162" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+        <a href="https://www.linkedin.com/in/tanisha-gupta162/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+        <a href="https://leetcode.com/u/tanisha162/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LeetCode"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/></svg></a>
+        <a href="mailto:gtanisha162@gmail.com" class="social-link" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+      </div>
+
+      <div class="footer-pills">
+        <a href="https://github.com/tanisha162/repo-guardian-agent" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          Explore RepoGuardian
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+        <span class="thanks-pill">Thanks for visiting</span>
+      </div>
+
+      <div class="globe-stage" aria-hidden="true">
+        <svg class="pixel-satellite" viewBox="0 0 24 24" shape-rendering="crispEdges">
+          <rect x="2" y="9" width="5" height="6" fill="#2563eb"/>
+          <rect x="3" y="10" width="1" height="4" fill="#93c5fd"/>
+          <rect x="5" y="10" width="1" height="4" fill="#93c5fd"/>
+          <rect x="17" y="9" width="5" height="6" fill="#2563eb"/>
+          <rect x="18" y="10" width="1" height="4" fill="#93c5fd"/>
+          <rect x="20" y="10" width="1" height="4" fill="#93c5fd"/>
+          <rect x="7" y="11" width="2" height="2" fill="#64748b"/>
+          <rect x="15" y="11" width="2" height="2" fill="#64748b"/>
+          <rect x="9" y="8" width="6" height="8" fill="#cbd5e1"/>
+          <rect x="10" y="9" width="4" height="6" fill="#1e3a8a"/>
+          <rect x="11" y="10" width="2" height="2" fill="#38bdf8"/>
+          <rect x="11.5" y="4" width="1" height="4" fill="#475569"/>
+          <rect x="11" y="3" width="2" height="1" fill="#38bdf8"/>
+        </svg>
+        <canvas id="globe-canvas" width="960" height="220"></canvas>
+      </div>
+
+      <div class="footer-copy">Built for Tanisha Gupta · Uttar Pradesh, India · gtanisha162@gmail.com</div>
+    </footer>
+  </main>
+
+  <!-- ==================== PERSISTENT BOTTOM FLOATING DOCK ==================== -->
+  <nav class="floating-dock" aria-label="Primary dock navigation">
+    <a href="#home" class="dock-item active" data-tip="Home" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </a>
+    <a href="#projects" class="dock-item" data-tip="Projects" aria-label="Projects">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    </a>
+    <a href="#experience" class="dock-item" data-tip="Experience" aria-label="Experience">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+    </a>
+    <button type="button" class="dock-item" data-tip="Resume" data-open-modal="resume" aria-label="Open Resume">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+    </button>
+    <button type="button" class="dock-item" data-tip="Contact" data-open-modal="booking" aria-label="Contact and book a call">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+    </button>
+    <button type="button" class="dock-item" id="cat-toggle-btn" data-tip="Pixel Cat" aria-label="Toggle pixel cat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+    </button>
+    <span class="dock-divider" aria-hidden="true"></span>
+    <button type="button" class="dock-item" id="theme-toggle-btn" data-tip="Theme" aria-label="Toggle light and dark theme">
+      <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+  </nav>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 class="modal-title" id="pm-title">Project</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close project modal">&times;</button>
+      </div>
+      <div class="modal-body" id="pm-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== BOOK A CALL / CONTACT MODAL ==================== -->
+  <div class="modal-overlay" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 class="modal-title" id="bm-title">Let's talk</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close booking modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0 0 1rem; font-size:0.88rem; color:var(--muted-fg);">
+          Interested in an AI/ML Intern role, RAG project, or collaboration? Pick a 30-min IST slot or email
+          <a href="mailto:gtanisha162@gmail.com" class="dashed-link">gtanisha162@gmail.com</a>.
+        </p>
+        <form id="booking-form">
+          <span class="booking-label">Pick a day</span>
+          <div class="slot-row" id="day-slots"></div>
+          <span class="booking-label">Time (IST)</span>
+          <div class="slot-row" id="time-slots"></div>
+          <div class="booking-field">
+            <input type="text" class="text-input" id="book-name" placeholder="Your name" required aria-label="Your name">
+          </div>
+          <div class="booking-field">
+            <input type="email" class="text-input" id="book-email" placeholder="Your email" required aria-label="Your email">
+          </div>
+          <div class="booking-field">
+            <input type="text" class="text-input" id="book-topic" placeholder="Topic (e.g. AI/ML Intern opportunity, RepoGuardian)" required aria-label="Discussion topic">
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-blue">Draft email invite</button>
+            <button type="button" class="btn btn-outline" id="copy-email-btn">Copy email</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESUME VIEWER MODAL ==================== -->
+  <div class="modal-overlay" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="rm-title">
+    <div class="modal-dialog wide">
+      <div class="modal-head">
+        <h3 class="modal-title" id="rm-title">Resume</h3>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <a href="assets/tanishagupta_resume.pdf" download="Tanisha_Gupta_Resume.pdf" class="btn btn-dark" style="padding:0.4rem 0.9rem;font-size:0.8rem;">Download PDF</a>
+          <button type="button" class="modal-close" data-close-modal aria-label="Close resume modal">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body resume-sheet">
+        <div style="text-align:center;margin-bottom:0.85rem;">
+          <div style="font-family:var(--font-serif);font-style:italic;font-size:2rem;line-height:1.1;">Tanisha Gupta</div>
+          <p style="margin:0.35rem 0 0;font-size:0.82rem;color:var(--muted-fg);">
+            Uttar Pradesh, India · Open to Relocate · +91 8791942584 ·
+            <a href="mailto:gtanisha162@gmail.com" class="dashed-link">gtanisha162@gmail.com</a> ·
+            <a href="https://www.linkedin.com/in/tanisha-gupta162/" target="_blank" rel="noopener noreferrer" class="dashed-link">LinkedIn</a> ·
+            <a href="https://github.com/tanisha162" target="_blank" rel="noopener noreferrer" class="dashed-link">GitHub</a>
+          </p>
+        </div>
+
+        <h4>Professional Summary</h4>
+        <p>Computer Science undergraduate (2027) building LLM-powered applications with Retrieval-Augmented Generation (RAG), semantic embeddings, and vector databases. Experienced in Python, Machine Learning, NLP, and FastAPI backends connecting AI services to production workflows. Seeking the AI/ML Intern role to build enterprise AI and agentic retrieval systems.</p>
+
+        <h4>Technical Skills</h4>
+        <p><strong>AI &amp; LLM Engineering:</strong> Agentic Workflows, LLM Tool Calling, ReAct &amp; Reflection Loops, Multi-Agent Orchestration, Model Context Protocol (MCP), Agent Guardrails &amp; Evaluation, RAG, Vector Databases, Embeddings, LlamaIndex, Hugging Face, LLM APIs</p>
+        <p><strong>AI Tools &amp; Frameworks:</strong> CrewAI, LangGraph, ChromaDB, Supabase, Google Gemini, DeepSeek-R1, OpenRouter</p>
+        <p><strong>Backend &amp; APIs:</strong> Python, FastAPI, REST APIs, API Integration, Authentication, JSON</p>
+        <p><strong>Databases &amp; Cloud:</strong> Supabase, PostgreSQL, MySQL, Database Design, AWS Cloud Fundamentals</p>
+        <p><strong>Programming Languages:</strong> Python, C++, C, JavaScript, SQL</p>
+        <p><strong>Tools &amp; Platforms:</strong> Git, GitHub, VS Code, Gemini, Claude, ChatGPT</p>
+
+        <h4>Experience</h4>
+        <div class="resume-row-head"><span>Full Stack Web Developer Intern — MSG Technologies</span><span>Sep 2026 – Nov 2026</span></div>
+        <ul style="margin:0.25rem 0 0.5rem;padding-left:1.15rem;">
+          <li>Built a Python AI pipeline that turns 10–20 academic profiles into Gemini embeddings and summaries in about 5–15 seconds.</li>
+          <li>Enabled semantic search over academic profiles with Supabase vector storage, at about 2-second retrieval latency in testing.</li>
+          <li>Collaborated with a development team on REST APIs connecting frontend apps to backend AI services and databases.</li>
+        </ul>
+
+        <div class="resume-row-head"><span>Software Engineer Intern — Tridevum Technologies</span><span>Mar 2026 – Aug 2026</span></div>
+        <ul style="margin:0.25rem 0 0.5rem;padding-left:1.15rem;">
+          <li>Built an Agentic AI app with Python and Gemini API to automate repetitive workflows and reduce manual execution time.</li>
+          <li>Implemented multi-step reasoning, tool calling, and task planning for autonomous execution of user-directed tasks.</li>
+          <li>Developed 7 FastAPI REST endpoints and integrated external APIs to connect AI-driven workflows with backend services.</li>
+          <li>Collaborated with a team to build and test features, review code, and improve application performance and output quality.</li>
+        </ul>
+
+        <div class="resume-row-head"><span>Software Engineering Intern — Traviez Innovations Pvt. Ltd.</span><span>May 2025 – Jul 2025</span></div>
+        <ul style="margin:0.25rem 0 0.5rem;padding-left:1.15rem;">
+          <li>Delivered 8 REST API endpoints for a live location-based city guide application, enabling search, geospatial filtering, and shop verification, by building them with Python and FastAPI.</li>
+          <li>Secured backend operations and improved request handling, by implementing session-based authentication and data validation.</li>
+          <li>Confirmed API response times of approximately 500 ms–1 second, by testing functionality with multiple testing methods and integrating the services with a React.js frontend.</li>
+        </ul>
+
+        <h4>Projects</h4>
+        <div class="resume-row-head"><span>RepoGuardian: Software Agent SDK</span><a href="https://github.com/tanisha162/repo-guardian-agent" target="_blank" rel="noopener noreferrer" class="dashed-link">GitHub</a></div>
+        <p style="margin:0.15rem 0;">Python, FastAPI, OpenRouter, Pytest — LLM tool-calling agent SDK auditing its own 600+ LOC codebase (10–25s audits, 2 issues fixed, 3 FastAPI endpoints, 2 reusable skills, 8 Pytest cases).</p>
+
+        <div class="resume-row-head"><span>SnapClass: AI-Based Attendance &amp; Identity Verification System</span><a href="https://github.com/tanisha162/SNAPCLASS" target="_blank" rel="noopener noreferrer" class="dashed-link">GitHub</a></div>
+        <p style="margin:0.15rem 0;">Python, Streamlit, Dlib, Supabase — Dlib face embeddings, QR/code enrollment, teacher/student portals, 95% accuracy across 50 students &amp; 100–200 attempts.</p>
+
+        <div class="resume-row-head"><span>RAGenius AI: Retrieval-Augmented Document Q&amp;A System</span><a href="https://github.com/tanisha162/RAGenius-AI" target="_blank" rel="noopener noreferrer" class="dashed-link">GitHub</a></div>
+        <p style="margin:0.15rem 0;">Python, LlamaIndex, ChromaDB, FastAPI — Hugging Face embeddings, ChromaDB vector retrieval, DeepSeek-R1 answers, ~2s response times across 10 PDFs (50–100 pages each).</p>
+
+        <h4>Education</h4>
+        <div class="resume-row-head"><span>B.Tech, Computer Science &amp; Engineering — Jaypee University (CGPA: 7.7/10)</span><span>Aug 2023 – May 2027</span></div>
+
+        <h4>Certifications &amp; Key Achievements</h4>
+        <p><strong>Certifications:</strong> Artificial Intelligence – Infosys Springboard; AWS Cloud Fundamentals; Python Bootcamp; GenAI-Powered Data Analytics Job Simulation; Introduction to NLP Deep Learning.</p>
+        <p><strong>Achievements:</strong> Solved 500+ Data Structures and Algorithms problems across LeetCode and GeeksforGeeks; 3rd Rank in the Naukri 360 Silver League Weekly Coding Leaderboard; 5th position university-wide in the Advanced Python Bootcamp.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
